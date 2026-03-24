@@ -5,6 +5,84 @@
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
 		<link rel="stylesheet" href="assets/css/main.css" />
+		<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+		<style>
+			.kpi-section {
+				background: linear-gradient(135deg, #1a2a3a 0%, #2d4a5e 100%);
+				padding: 60px 0;
+				margin: 40px 0;
+				border-radius: 8px;
+			}
+			.kpi-card {
+				text-align: center;
+				padding: 30px 20px;
+				background: rgba(255,255,255,0.05);
+				border-radius: 12px;
+				margin: 15px 0;
+				transition: transform 0.3s ease;
+			}
+			.kpi-card:hover {
+				transform: translateY(-5px);
+			}
+			.kpi-number {
+				font-size: 3.5em;
+				font-weight: bold;
+				color: #4db8ff;
+				display: block;
+			}
+			.kpi-label {
+				color: #fff;
+				font-size: 1.1em;
+				margin-top: 10px;
+			}
+			.chart-section {
+				margin: 50px 0;
+			}
+			.chart-container {
+				background: #fff;
+				padding: 30px;
+				border-radius: 12px;
+				box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+				margin: 20px 0;
+			}
+			.chart-title {
+				text-align: center;
+				margin-bottom: 30px;
+				color: #333;
+				font-weight: bold;
+			}
+			.stats-highlight {
+				background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+				color: white;
+				padding: 40px;
+				border-radius: 12px;
+				margin: 30px 0;
+				text-align: center;
+			}
+			.stats-highlight h3 {
+				color: white;
+				margin-bottom: 20px;
+			}
+			.progress-bar {
+				background: rgba(255,255,255,0.2);
+				border-radius: 20px;
+				height: 30px;
+				margin: 10px 0;
+				overflow: hidden;
+			}
+			.progress-fill {
+				height: 100%;
+				background: linear-gradient(90deg, #4db8ff, #00d4ff);
+				border-radius: 20px;
+				transition: width 1.5s ease;
+				display: flex;
+				align-items: center;
+				justify-content: flex-end;
+				padding-right: 15px;
+				font-weight: bold;
+				color: #1a2a3a;
+			}
+		</style>
 	</head>
 	<body class="landing is-preload">
 		<div id="page-wrapper">
@@ -107,6 +185,91 @@
                             </section>
                         </div>
                     </section>
+
+                    <section class="kpi-section container">
+                        <h2 style="text-align: center; color: white; margin-bottom: 40px; font-weight: bold;">Impacto Global del Agua</h2>
+                        <div class="row">
+                            <div class="col-3 col-12-narrower">
+                                <div class="kpi-card">
+                                    <span class="kpi-number" data-target="2200">0</span>
+                                    <span class="kpi-label">Millones sin agua potable</span>
+                                </div>
+                            </div>
+                            <div class="col-3 col-12-narrower">
+                                <div class="kpi-card">
+                                    <span class="kpi-number" data-target="4200">0</span>
+                                    <span class="kpi-label">Millones sin saneamiento</span>
+                                </div>
+                            </div>
+                            <div class="col-3 col-12-narrower">
+                                <div class="kpi-card">
+                                    <span class="kpi-number" data-target="70">0</span>
+                                    <span class="kpi-label">% Agua para agricultura</span>
+                                </div>
+                            </div>
+                            <div class="col-3 col-12-narrower">
+                                <div class="kpi-card">
+                                    <span class="kpi-number" data-target="40">0</span>
+                                    <span class="kpi-label">% Detección más rápida</span>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="chart-section container">
+                        <div class="row">
+                            <div class="col-6 col-12-narrower">
+                                <div class="chart-container">
+                                    <h4 class="chart-title">Consumo de Agua por Sector</h4>
+                                    <canvas id="consumoChart"></canvas>
+                                </div>
+                            </div>
+                            <div class="col-6 col-12-narrower">
+                                <div class="chart-container">
+                                    <h4 class="chart-title">Proyección de Escasez Hídrica</h4>
+                                    <canvas id="escasezChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-6 col-12-narrower">
+                                <div class="chart-container">
+                                    <h4 class="chart-title">Acceso a Agua Potable vs Año</h4>
+                                    <canvas id="accesoChart"></canvas>
+                                </div>
+                            </div>
+                            <div class="col-6 col-12-narrower">
+                                <div class="chart-container">
+                                    <h4 class="chart-title">Reducción de Pérdidas con IA</h4>
+                                    <canvas id="reduccionChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <div class="stats-highlight">
+                        <h3>Objetivo de Desarrollo Sostenible 6: Agua Limpia y Saneamiento</h3>
+                        <div class="row">
+                            <div class="col-4">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 0%;" data-width="74%">74%</div>
+                                </div>
+                                <p>Agua potable segura (2020)</p>
+                            </div>
+                            <div class="col-4">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 0%;" data-width="54%">54%</div>
+                                </div>
+                                <p>Saneamiento básico (2020)</p>
+                            </div>
+                            <div class="col-4">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 0%;" data-width="89%">89%</div>
+                                </div>
+                                <p>Meta ODS 2030</p>
+                            </div>
+                        </div>
+                    </div>
 
                     <div class="row">
                         <div class="col-6 col-12-narrower">
@@ -216,6 +379,123 @@
 			<script src="assets/js/breakpoints.min.js"></script>
 			<script src="assets/js/util.js"></script>
 			<script src="assets/js/main.js"></script>
+			<script>
+				document.addEventListener('DOMContentLoaded', function() {
+					const consumoCtx = document.getElementById('consumoChart').getContext('2d');
+					new Chart(consumoCtx, {
+						type: 'doughnut',
+						data: {
+							labels: ['Agricultura', 'Industria', 'Uso Doméstico', 'Otros'],
+							datasets: [{
+								data: [70, 20, 8, 2],
+								backgroundColor: ['#4db8ff', '#2d5a7e', '#667eea', '#a0a0a0']
+							}]
+						},
+						options: {
+							responsive: true,
+							plugins: { legend: { position: 'bottom' } }
+						}
+					});
+
+					const escasezCtx = document.getElementById('escasezChart').getContext('2d');
+					new Chart(escasezCtx, {
+						type: 'line',
+						data: {
+							labels: ['2020', '2025', '2030', '2035', '2040'],
+							datasets: [{
+								label: 'Países en estrés hídrico',
+								data: [25, 30, 35, 42, 50],
+								borderColor: '#e74c3c',
+								backgroundColor: 'rgba(231,76,60,0.1)',
+								fill: true,
+								tension: 0.4
+							}]
+						},
+						options: {
+							responsive: true,
+							scales: { y: { beginAtZero: true, max: 60 } }
+						}
+					});
+
+					const accesoCtx = document.getElementById('accesoChart').getContext('2d');
+					new Chart(accesoCtx, {
+						type: 'bar',
+						data: {
+							labels: ['2000', '2005', '2010', '2015', '2020'],
+							datasets: [{
+								label: '% Población con acceso',
+								data: [61, 67, 71, 73, 74],
+								backgroundColor: '#4db8ff'
+							}]
+						},
+						options: {
+							responsive: true,
+							scales: { y: { beginAtZero: true, max: 100 } }
+						}
+					});
+
+					const reduccionCtx = document.getElementById('reduccionChart').getContext('2d');
+					new Chart(reduccionCtx, {
+						type: 'bar',
+						data: {
+							labels: ['Sin IA', 'Con IA'],
+							datasets: [{
+								label: 'Pérdidas de agua (%)',
+								data: [35, 15],
+								backgroundColor: ['#e74c3c', '#27ae60']
+							}]
+						},
+						options: {
+							responsive: true,
+							indexAxis: 'y',
+							scales: { x: { beginAtZero: true, max: 50 } }
+						}
+					});
+
+					const counters = document.querySelectorAll('.kpi-number');
+					let animated = false;
+					function animateCounters() {
+						counters.forEach(counter => {
+							const target = parseInt(counter.getAttribute('data-target'));
+							const duration = 2000;
+							const increment = target / (duration / 16);
+							let current = 0;
+							const updateCounter = () => {
+								current += increment;
+								if (current < target) {
+									counter.textContent = Math.floor(current);
+									requestAnimationFrame(updateCounter);
+								} else {
+									counter.textContent = target;
+								}
+							};
+							updateCounter();
+						});
+					}
+
+					const progressBars = document.querySelectorAll('.progress-fill');
+					function animateProgress() {
+						progressBars.forEach(bar => {
+							const width = bar.getAttribute('data-width');
+							setTimeout(() => {
+								bar.style.width = width;
+							}, 300);
+						});
+					}
+
+					const observer = new IntersectionObserver((entries) => {
+						entries.forEach(entry => {
+							if (entry.isIntersecting && !animated) {
+								animated = true;
+								animateCounters();
+								animateProgress();
+							}
+						});
+					}, { threshold: 0.5 });
+
+					observer.observe(document.querySelector('.kpi-section'));
+				});
+			</script>
 
 	</body>
 </html>
